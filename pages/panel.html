@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/_ohmygame/plugin-ui.css" />
+    <script type="module" src="/_ohmygame/ui/1/index.js"></script>
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <omg-panel flush>
+      <main>
+        <section class="viewport">
+          <div id="scene"></div>
+          <img id="still" hidden alt="" />
+          <div id="plan-wrap" hidden><img id="plan" alt="" /></div>
+          <div class="toolbar">
+            <div id="modes">
+              <button type="button" data-mode="solid"></button>
+              <button type="button" data-mode="wire"></button>
+              <button type="button" data-mode="render"></button>
+              <button type="button" data-mode="plan"></button>
+            </div>
+            <div class="tools">
+              <button type="button" id="play-btn" class="square" hidden aria-pressed="true">
+                <svg viewBox="0 0 24 24"><path id="play-icon" d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+              </button>
+              <button type="button" id="grid" class="square" aria-pressed="true">
+                <svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M15 4v16M3 10h18M3 15h18" /></svg>
+              </button>
+              <button type="button" id="home" class="square">
+                <svg viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1.7 8M3 3v6h6" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="stagefoot">
+            <span id="hint"></span>
+            <button type="button" id="engine" class="status-pill"></button>
+          </div>
+        </section>
+
+        <aside>
+          <div id="install-banner" hidden>
+            <div class="install-copy">
+              <strong id="install-title"></strong>
+              <span id="install-desc"></span>
+            </div>
+            <div class="install-actions">
+              <button type="button" id="install-guide-btn"></button>
+              <button type="button" id="install-recheck-btn"></button>
+            </div>
+          </div>
+
+          <div class="eyebrow" id="kind"></div>
+          <div class="topline">
+            <h1 id="title"></h1>
+            <omg-select id="versions" size="sm" hidden></omg-select>
+            <span id="format">GLB</span>
+          </div>
+          <p id="asset-path" hidden></p>
+
+          <div class="stats">
+            <div><b id="tris"></b><small id="triLabel"></small></div>
+            <div><b id="parts"></b><small id="partLabel"></small></div>
+            <div><b id="mats"></b><small id="matLabel"></small></div>
+            <div><b id="weight"></b><small id="sizeLabel"></small></div>
+          </div>
+
+          <div class="facts">
+            <span id="dims"></span>
+            <button type="button" id="quality"></button>
+          </div>
+          <div id="details" hidden></div>
+
+          <div class="actions">
+            <button type="button" id="chat">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+                <path d="M7 9h9M7 13h5" />
+              </svg>
+              <span></span>
+            </button>
+            <button type="button" id="apply">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5" /></svg>
+              <span></span>
+            </button>
+          </div>
+          <div id="message" role="status" hidden></div>
+
+          <section id="shelf">
+            <div class="shelfhead">
+              <h2 id="library"></h2>
+              <div>
+                <button type="button" id="mine"></button>
+                <button type="button" id="demos"></button>
+              </div>
+            </div>
+            <div id="empty-shelf" hidden>
+              <p id="empty-label"></p>
+              <p id="starter-prompt" aria-live="polite"></p>
+              <div class="prompt-actions">
+                <button type="button" id="copy-prompt"></button>
+                <span id="copy-status" role="status"></span>
+                <button type="button" id="shuffle-prompt">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4" />
+                  </svg>
+                  <span></span>
+                </button>
+              </div>
+            </div>
+            <div id="tiles"></div>
+          </section>
+        </aside>
+      </main>
+
+      <omg-dialog id="confirm">
+        <omg-input id="folder"></omg-input>
+        <p id="paths"></p>
+        <omg-checkbox id="overwrite" hidden></omg-checkbox>
+        <p id="problem" role="alert"></p>
+        <omg-button id="cancel" slot="footer"></omg-button>
+        <omg-button id="commit" slot="footer" variant="primary"></omg-button>
+      </omg-dialog>
+
+      <omg-dialog id="setup-dialog">
+        <div id="env-checks"></div>
+        <div class="cmd-block">
+          <div class="cmd-head"><span id="cmd-unix-label"></span><button type="button" id="copy-unix"></button></div>
+          <code id="cmd-unix"></code>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-head"><span id="cmd-win-label"></span><button type="button" id="copy-win"></button></div>
+          <code id="cmd-win"></code>
+        </div>
+        <p id="setup-note"></p>
+        <p id="setup-copy-status" role="status"></p>
+        <omg-button id="setup-close" slot="footer"></omg-button>
+        <omg-button id="setup-recheck" slot="footer" variant="primary"></omg-button>
+      </omg-dialog>
+    </omg-panel>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Clockwork Turret — gear collar, beveled pedestal, grouped Head with dual barrels
+def brass(s) = s | mat("brass", color="#cfa044", metallic=0.84, roughness=0.28)
+def copper(s) = s | mat("copper", color="#b85b35", metallic=0.78, roughness=0.34)
+def steel(s) = s | mat("iron", color="#333b44", metallic=0.72, roughness=0.40)
+
+pad = cyl(0.46, 0.09, z0=0, segs=8) | bevel(top_rim, 0.018) | steel
+riser = cone(0.37, 0.25, 0.32, z0=0.075, segs=8) | bevel(top_rim, 0.012) | steel
+ring_gear = gear(14, 0.044, 0.085) | move(0, 0, 0.425) | brass
+neck = cyl(0.18, 0.13, z0=0.44, segs=12) | steel
+turret_body = box(0.38, 0.44, 0.26, z0=0.55) | bevel(all, 0.048, segs=2) | copper
+side_plate_l = cyl(0.115, 0.055, axis=x, segs=12, at=(-0.195, 0.02, 0.68)) | brass
+side_plate_r = cyl(0.115, 0.055, axis=x, segs=12, at=(0.195, 0.02, 0.68)) | brass
+barrel_l = cyl(0.035, 0.42, axis=y, segs=12, at=(-0.095, -0.35, 0.655)) | steel
+barrel_r = cyl(0.035, 0.42, axis=y, segs=12, at=(0.095, -0.35, 0.655)) | steel
+muzzle_l = pipe(0.049, 0.028, 0.068, axis=y, segs=12, at=(-0.095, -0.54, 0.655)) | brass
+muzzle_r = pipe(0.049, 0.028, 0.068, axis=y, segs=12, at=(0.095, -0.54, 0.655)) | brass
+visor_rim = cyl(0.066, 0.04, axis=y, segs=12, at=(0, -0.21, 0.725)) | steel
+visor = cyl(0.048, 0.048, axis=y, segs=12, at=(0, -0.215, 0.725)) | mat("neon", color="#38d9c0", emissive=(0.1, 0.85, 0.72), emission=2.4, roughness=0.14)
+antenna = cyl(0.012, 0.24, z0=0.79, segs=8, at=(0.11, 0.12, 0)) | brass
+beacon = sphere(0.028, at=(0.11, 0.12, 1.03), segs=12, rings=8) | mat("neon", color="#ff7f32", emissive=(1.0, 0.35, 0.08), emission=2.8)
+group("Head", ["turret_body", "side_plate_l", "side_plate_r", "barrel_l", "barrel_r", "muzzle_l", "muzzle_r", "visor_rim", "visor", "antenna", "beacon"], pivot=(0, 0, 0.56))

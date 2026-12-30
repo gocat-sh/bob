@@ -1,0 +1,14 @@
+# Campfire Ring — instanced boulders, crossed walnut logs, layered glowing flame
+def stone(s) = s | mat("concrete", color="#7e7a72", roughness=0.92)
+def log_wood(s) = s | mat("walnut", color="#5a3822", roughness=0.82)
+
+ash = cyl(0.46, 0.055, z0=0, segs=12) | bevel(top_rim, 0.015) | mat("ash", color="#3a3532", roughness=0.95)
+embers = cyl(0.29, 0.058, z0=0.02, segs=10) | mat("neon", color="#ff5e1a", emissive=(1.0, 0.28, 0.04), emission=2.2, roughness=0.7)
+_rock = icosphere(0.115, subdiv=1) | scale(1.2, 0.9, 0.7) | move(0, 0, 0.072) | stone
+inst(_rock, name="stone", at=[(0.48*cos(radians(a)), 0.48*sin(radians(a)), 0) for a in range(0, 360, 45)], rot=[(0, 0, a+90) for a in range(0, 360, 45)])
+log_a = cyl(0.056, 0.62, segs=10) | rot(76, 0, 0) | move(0, 0, 0.115) | log_wood
+log_b = cyl(0.056, 0.62, segs=10) | rot(76, 0, 120) | move(0, 0, 0.115) | log_wood
+log_c = cyl(0.056, 0.62, segs=10) | rot(76, 0, 240) | move(0, 0, 0.115) | log_wood
+flame_outer = cone(0.20, 0.018, 0.46, z0=0.06, segs=7) | mat("neon", color="#ff6e1a", emissive=(1.0, 0.34, 0.04), emission=2.8, roughness=0.5)
+flame_side = cone(0.125, 0.012, 0.32, z0=0.06, segs=6) | rot(10, -12, 35) | move(0.055, -0.045, 0.015) | mat("neon", color="#ff8e24", emissive=(1.0, 0.48, 0.06), emission=3.1, roughness=0.45)
+flame_inner = cone(0.105, 0.012, 0.29, z0=0.085, segs=6) | rot(-6, 8, 25) | move(-0.02, 0.015, 0) | mat("neon", color="#ffe26a", emissive=(1.0, 0.84, 0.22), emission=3.8, roughness=0.4)

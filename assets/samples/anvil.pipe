@@ -1,0 +1,15 @@
+# Forge Anvil — forged steel anvil mounted on banded oak stump
+def oak(s) = s | mat("wood", color="#6d4728", roughness=0.78)
+def band_iron(s) = s | mat("iron", color="#292d32", metallic=0.72, roughness=0.46)
+def forged(s) = s | mat("brushed_steel", color="#6e7780", metallic=0.88, roughness=0.28)
+
+stump = cone(0.33, 0.29, 0.46, z0=0, segs=12) | bevel(top_rim, 0.015) | oak
+hoop_lo = pipe(0.328, 0.305, 0.055, z0=0.07, segs=12) | band_iron
+hoop_hi = pipe(0.304, 0.282, 0.055, z0=0.33, segs=12) | band_iron
+anvil_foot = box(0.46, 0.26, 0.075, z0=0.45) | bevel(top_rim, 0.015) | forged
+waist = extrude2d([(-0.16, 0), (0.16, 0), (0.10, 0.16), (-0.11, 0.16)], -0.095, 0.095) | rot(90, 0, 0) | move(0, 0, 0.515) | forged
+face = box(0.50, 0.22, 0.09, z0=0.665) | bevel(all, 0.012) | forged
+heel = extrude2d([(0.24, 0.675), (0.44, 0.705), (0.44, 0.755), (0.24, 0.755)], -0.09, 0.09) | rot(90, 0, 0) | bevel(all, 0.008) | forged
+horn = cone(0.014, 0.088, 0.30, axis=x) | scale(1, 0.9, 0.78) | move(-0.37, 0, 0.705) | forged
+hardy_hole = box(0.045, 0.045, 0.04, at=(0.34, 0, 0.742)) | band_iron
+group("Anvil", ["anvil_foot", "waist", "face", "heel", "horn", "hardy_hole"], pivot=(0, 0, 0.46))

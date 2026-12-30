@@ -1,0 +1,11 @@
+# Alchemist Flask — revolved glass body, glowing turquoise elixir, cork stopper
+def cork(s) = s | mat("wood", color="#a97b50", roughness=0.88)
+def wax(s) = s | mat("red_plastic", color="#a8322d", roughness=0.42)
+
+base_ring = torus(0.095, 0.016, segs=20, rings=10, at=(0, 0, 0.016)) | mat("brass", color="#c69643", metallic=0.8, roughness=0.3)
+liquid = revolve([(0, 0.025), (0.115, 0.025), (0.165, 0.095), (0.16, 0.175), (0.11, 0.23), (0, 0.23)], segs=24) | smooth(40) | mat("neon", color="#2ae8cc", emissive=(0.08, 0.85, 0.72), emission=1.8, roughness=0.18)
+bottle = revolve([(0, 0), (0.125, 0), (0.19, 0.085), (0.192, 0.175), (0.145, 0.25), (0.068, 0.305), (0.068, 0.415), (0.095, 0.435), (0.095, 0.468), (0, 0.468)], segs=28) | smooth(45) | mat("glass", color="#d9f4f2", roughness=0.06, transmission=0.82, ior=1.5)
+neck_band = torus(0.072, 0.015, segs=20, rings=8, at=(0, 0, 0.325)) | wax
+stopper = cone(0.048, 0.062, 0.095, z0=0.445, segs=16) | bevel(top_rim, 0.008) | cork
+seal = cyl(0.044, 0.022, axis=y, segs=12) | bevel(all, 0.004) | rot(-18, 0, 0) | move(0, -0.172, 0.185) | wax
+seal_boss = cyl(0.026, 0.014, axis=y, segs=8) | rot(-18, 0, 0) | move(0, -0.182, 0.188) | mat("brass", color="#d8a84e", metallic=0.85, roughness=0.26)

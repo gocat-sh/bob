@@ -1,0 +1,16 @@
+# Harbor Lantern — brass frame, glass panes, warm glowing core, arched handle
+def brass(s) = s | mat("brass", color="#c9933b", metallic=0.82, roughness=0.28)
+def dark_iron(s) = s | mat("iron", color="#2d3339", metallic=0.65, roughness=0.45)
+
+base = cyl(0.24, 0.055, z0=0, segs=8) | bevel(top_rim, 0.012) | dark_iron
+plinth = cyl(0.19, 0.045, z0=0.045, segs=8) | bevel(top_rim, 0.008) | brass
+glass_core = cyl(0.125, 0.28, z0=0.085, segs=8) | mat("amber_glass", color="#ffdfa6", roughness=0.14, transmission=0.62, ior=1.48)
+wick = cyl(0.036, 0.07, z0=0.085, segs=10) | mat("wax", color="#f2ead9", roughness=0.68)
+flame = cone(0.042, 0.006, 0.135, z0=0.145, segs=10) | mat("neon", color="#ffcf5c", emissive=(1.0, 0.66, 0.18), emission=3.4)
+_post = cyl(0.016, 0.30, z0=0.075, segs=8) | brass
+inst(_post, name="post", at=[(0.155*cos(radians(a)), 0.155*sin(radians(a)), 0) for a in (45, 135, 225, 315)])
+collar = cyl(0.21, 0.045, z0=0.355, segs=8) | bevel(all, 0.008) | brass
+dome = cone(0.20, 0.075, 0.12, z0=0.39, segs=8) | bevel(top_rim, 0.01) | dark_iron
+cap = cyl(0.06, 0.055, z0=0.50, segs=8) | bevel(top_rim, 0.01) | brass
+handle = arc_tube((0, 0, 0), 0.115, 0.145, start=0, end=180, r=0.014, segs=20) | move(0, 0, 0.515) | dark_iron
+group("LanternCap", ["collar", "dome", "cap", "handle"], pivot=(0, 0, 0.355))

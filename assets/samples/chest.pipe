@@ -1,0 +1,25 @@
+# Brass Chest — beveled walnut planks, brass corner straps, hinged Lid group
+def walnut(s) = s | mat("walnut", color="#5e3219", roughness=0.58)
+def cedar(s) = s | mat("wood", color="#8c4f24", roughness=0.52)
+def brass(s) = s | mat("brass", color="#d89d38", metallic=0.84, roughness=0.28)
+def dark_iron(s) = s | mat("iron", color="#272f34", metallic=0.62, roughness=0.45)
+
+plinth = box(0.92, 0.58, 0.065, z0=0) | bevel(all, 0.01) | dark_iron
+body_base = box(0.96, 0.62, 0.065, z0=0.05) | bevel(all, 0.01) | brass
+body_core = box(0.90, 0.56, 0.36, z0=0.105) | walnut
+plank_lo = box(0.93, 0.59, 0.11, z0=0.12) | bevel(all, 0.01) | cedar
+plank_mid = box(0.93, 0.59, 0.11, z0=0.24) | bevel(all, 0.01) | walnut
+plank_hi = box(0.93, 0.59, 0.11, z0=0.36) | bevel(all, 0.01) | cedar
+rim = box(0.96, 0.62, 0.05, z0=0.465) | bevel(all, 0.008) | brass
+_strap = box(0.085, 0.628, 0.39, at=(-0.34, 0, 0.28)) | bevel(all, 0.008) | brass
+inst(_strap, name="strap_r", at=[(0.68, 0, 0)])
+def arch_pts(r) = [(r*cos(pi*i/10), r*sin(pi*i/10)*0.78) for i in range(11)]
+lid_wood = extrude2d(arch_pts(0.295), -0.455, 0.455) | rot(90, 0, 90) | move(0, 0, 0.51) | walnut
+lid_rim = box(0.96, 0.62, 0.048, z0=0.505) | bevel(all, 0.008) | brass
+lid_band_l = extrude2d(arch_pts(0.312), -0.042, 0.042) | rot(90, 0, 90) | move(-0.34, 0, 0.51) | brass
+lid_band_r = extrude2d(arch_pts(0.312), -0.042, 0.042) | rot(90, 0, 90) | move(0.34, 0, 0.51) | brass
+clasp = box(0.16, 0.05, 0.18, at=(0, -0.315, 0.48)) | bevel(all, 0.012) | dark_iron
+gem = icosphere(0.052, subdiv=1) | scale(1, 0.62, 1.15) | move(0, -0.345, 0.48) | mat("neon", color="#22d3bc", emissive=(0.06, 0.72, 0.64), emission=1.4, roughness=0.14)
+rivet = cyl(0.018, 0.018, axis=y, segs=8, at=(-0.34, -0.318, 0.18)) | brass
+inst(rivet, name="rivet_copy", at=[(0, 0, 0.19), (0.68, 0, 0), (0.68, 0, 0.19)])
+group("Lid", ["lid_wood", "lid_rim", "lid_band_l", "lid_band_r"], pivot=(0, 0.31, 0.51))
