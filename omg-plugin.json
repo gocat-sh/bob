@@ -1,0 +1,101 @@
+{
+  "name": "bob",
+  "version": "0.1.0",
+  "displayName": {
+    "en": "Bob",
+    "zh-CN": "Bob"
+  },
+  "description": {
+    "en": "Local AI 3D modeling and path tracing powered by Bob. Write compact .pipe scripts, check watertight geometry, inspect PBR previews, renders, and 3-view blueprints, and import paired .pipe + .glb assets.",
+    "zh-CN": "基于本地 Bob 的轻量级 AI 3D 建模与路径追踪插件。用简短 .pipe 脚本生成封闭实体、实时 3D 预览、路径追踪渲染图与三视图，并一键导入 .pipe + .glb 游戏资产。"
+  },
+  "about": {
+    "en": "Connects OhMyGame directly to your locally installed Bob CLI, Bob MCP server (bob-mcp.py), and local Bob skill. Describe a prop, mechanism, building, or rigged scene in chat and Bob builds watertight geometry, computes exact volume and triangle counts, draws 3-view SVG engineering plans, and path-traces studio previews on your machine.\n\nReview candidates inside the workbench across Shaded 3D, Wireframe, Path-Traced Render, and 3-View Plan modes, scrub animations when present, and import paired .pipe sources with runtime .glb files into your game. Six pre-built showcase samples are included so you can explore right away; if Bob is not installed yet, the panel guides you straight to the official installer.",
+    "zh-CN": "直接调用本机安装的 Bob CLI、Bob MCP 服务（bob-mcp.py）与本地 Bob Skill。在聊天中描述道具、机关、建筑或带骨骼动画的模型，Bob 会在本地生成封闭实体、校验体积与三角面数、绘制三视图工程蓝图并完成路径追踪渲染。\n\n在工作台切换「材质 / 线框 / 渲染 / 三视图」检查候选模型，支持动画播放预览与历史版本切换，确认后将 .pipe 源稿与 .glb 模型成对导入项目。插件内置 6 个预渲染示例，首次打开即可体验；若本机尚未安装 Bob，面板会提供一键复制的官方安装命令与引导。"
+  },
+  "homepage": "https://github.com/Bndrwe/bob",
+  "icon": "assets/icon.svg",
+  "categories": [
+    "3d"
+  ],
+  "programs": {
+    "bob": {
+      "find": [
+        "bob",
+        "~/.local/bin/bob",
+        "/opt/homebrew/bin/bob",
+        "/usr/local/bin/bob",
+        "bob.exe",
+        "bob.cmd",
+        "~/.local/bin/bob.cmd"
+      ],
+      "about": {
+        "en": "Local Bob 3D modeling and path-tracing CLI (https://github.com/Bndrwe/bob).",
+        "zh-CN": "本机安装的 Bob 3D 建模与路径追踪命令行工具（https://github.com/Bndrwe/bob）。"
+      }
+    },
+    "bob-mcp": {
+      "find": [
+        "bob-mcp.py",
+        "bob-mcp",
+        "~/.local/bin/bob-mcp.py",
+        "~/.local/bin/bob-mcp",
+        "/opt/homebrew/bin/bob-mcp.py",
+        "/usr/local/bin/bob-mcp.py"
+      ],
+      "about": {
+        "en": "Optional local Bob MCP server (bob-mcp.py) used first for language specs and inspection.",
+        "zh-CN": "可选的本地 Bob MCP 服务（bob-mcp.py），优先用于查询语法规范与检测。"
+      }
+    },
+    "bob-live": {
+      "find": [
+        "bob-live",
+        "~/.local/bin/bob-live",
+        "/opt/homebrew/bin/bob-live",
+        "/usr/local/bin/bob-live"
+      ],
+      "about": {
+        "en": "Optional local Bob browser live preview helper.",
+        "zh-CN": "可选的本地 Bob 浏览器实时预览工具。"
+      }
+    },
+    "python3": {
+      "find": [
+        "python3",
+        "/usr/bin/python3",
+        "/opt/homebrew/bin/python3",
+        "/usr/local/bin/python3",
+        "python",
+        "python.exe"
+      ],
+      "about": {
+        "en": "Python 3.8+ used to run the local bob-mcp.py MCP server.",
+        "zh-CN": "用于运行本地 bob-mcp.py MCP 服务的 Python 3.8+。"
+      }
+    }
+  },
+  "entries": "./entries.mjs",
+  "skills": "./skills",
+  "pages": [
+    {
+      "id": "panel",
+      "place": "project",
+      "title": {
+        "en": "Bob",
+        "zh-CN": "Bob"
+      },
+      "file": "pages/panel.html"
+    }
+  ],
+  "try": [
+    {
+      "en": "Model a watertight low-poly harbor lantern with Bob, path-trace a studio preview, and report its triangle count.",
+      "zh-CN": "用 Bob 建模一盏封闭低模港口提灯，路径追踪渲染预览图并报告三角面数。"
+    },
+    {
+      "en": "Build a rotating clockwork turret with Bob using gear() and a grouped Head pivot, then preview it in 3D.",
+      "zh-CN": "用 Bob 的 gear() 和分组旋转轴心 Head 做一个发条炮塔，并生成 3D 预览。"
+    }
+  ]
+}
